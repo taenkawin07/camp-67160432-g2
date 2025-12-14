@@ -25,7 +25,7 @@
     <div class="p-5 shadow-lg bg-white rounded-4">
         <h1 class="mb-4 text-primary">Workshop #HTML - Form</h1>
 
-        <form>
+        <form onsubmit="return validateForm();">
 
             <!-- Name -->
             <div class="mb-3 row">
@@ -118,6 +118,113 @@
 
     </div>
 </div>
+<script>
+function setInvalid(id) {
+    document.getElementById(id).classList.add("is-invalid");
+}
+
+function setValid(id) {
+    document.getElementById(id).classList.remove("is-invalid");
+}
+
+function validateForm() {
+
+    let valid = true;
+
+    let fname = document.getElementById("fname");
+    let lname = document.getElementById("lname");
+    let birthdate = document.getElementById("birthdate");
+    let gender = document.getElementById("gender");
+    let photo = document.getElementById("photo");
+    let address = document.getElementById("address");
+    let color = document.getElementById("color");
+    let agree = document.getElementById("agree");
+
+    // ===== ชื่อ =====
+    if (fname.value.trim() === "") {
+        setInvalid("fname");
+        valid = false;
+    } else {
+        setValid("fname");
+    }
+
+    // ===== นามสกุล =====
+    if (lname.value.trim() === "") {
+        setInvalid("lname");
+        valid = false;
+    } else {
+        setValid("lname");
+    }
+
+    // ===== วันเกิด =====
+    if (birthdate.value === "") {
+        setInvalid("birthdate");
+        valid = false;
+    } else {
+        setValid("birthdate");
+    }
+
+    // ===== เพศ =====
+    if (gender.value === "") {
+        setInvalid("gender");
+        valid = false;
+    } else {
+        setValid("gender");
+    }
+
+    // ===== รูป =====
+    if (photo.value === "") {
+        setInvalid("photo");
+        valid = false;
+    } else {
+        setValid("photo");
+    }
+
+    // ===== ที่อยู่ =====
+    if (address.value.trim() === "") {
+        setInvalid("address");
+        valid = false;
+    } else {
+        setValid("address");
+    }
+
+    // ===== สี =====
+    if (color.value === "") {
+        setInvalid("color");
+        valid = false;
+    } else {
+        setValid("color");
+    }
+
+    // ===== แนวเพลง =====
+    let musicChecked =
+        document.getElementById("rock").checked ||
+        document.getElementById("life").checked ||
+        document.getElementById("pop").checked ||
+        document.getElementById("other").checked;
+
+    if (!musicChecked) {
+        alert("กรุณาเลือกแนวเพลงที่ชอบอย่างน้อย 1 แนว");
+        valid = false;
+    }
+
+    // ===== ยินยอม =====
+    if (!agree.checked) {
+        agree.classList.add("is-invalid");
+        valid = false;
+    } else {
+        agree.classList.remove("is-invalid");
+    }
+
+    // ===== สรุปผล =====
+    if (!valid) {
+        return false;
+    }
+
+    alert("บันทึกข้อมูลสำเร็จ");
+    return true;
+}
+</script>
 
 </body>
 </html>
