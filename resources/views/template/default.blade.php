@@ -3,7 +3,7 @@
 <head>
 </head>
 <body>
-    <h1>Template/Default.blade</h1>
+    <h1>FORM KONG GU</h1>
     @yield('content')
 </body>
 

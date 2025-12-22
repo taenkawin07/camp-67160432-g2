@@ -25,31 +25,38 @@
     <div class="p-5 shadow-lg bg-white rounded-4">
         <h1 class="mb-4 text-primary">Workshop #HTML - Form</h1>
 
-        <form onsubmit="return validateForm();">
+       <form action="{{ url('/result') }}"
+      method="post"
+      enctype="multipart/form-data"
+      onsubmit="return validateForm();">
+
+    @csrf
+
 
             <!-- Name -->
             <div class="mb-3 row">
                 <div class="col-md-6">
                     <label for="fname" class="form-label">ชื่อ</label>
-                    <input type="text" class="form-control" id="fname" placeholder="กรอกชื่อ">
+                    <input type="text" class="form-control" id="fname" name="fname" placeholder="กรอกชื่อ">
                 </div>
 
                 <div class="col-md-6">
                     <label for="lname" class="form-label">นามสกุล</label>
-                    <input type="text" class="form-control" id="lname" placeholder="กรอกนามสกุล">
+                    <input type="text" class="form-control" id="lname" name="lname" placeholder="กรอกนามสกุล">
                 </div>
             </div>
 
             <!-- Birthdate -->
             <div class="mb-3">
                 <label for="birthdate" class="form-label">วันเดือนปีเกิด</label>
-                <input type="date" class="form-control" id="birthdate">
+                <input type="date" class="form-control" id="birthdate" name="birthdate">
+
             </div>
 
             <!-- Gender -->
             <div class="mb-3">
                 <label for="gender" class="form-label">เพศ</label>
-                <select class="form-select" id="gender">
+               <select class="form-select" id="gender" name="gender">
                     <option value="" selected>เลือกเพศ</option>
                     <option value="ชาย">ชาย</option>
                     <option value="หญิง">หญิง</option>
@@ -60,19 +67,20 @@
             <!-- Photo -->
             <div class="mb-3">
                 <label for="photo" class="form-label">รูปภาพ</label>
-                <input class="form-control" type="file" id="photo">
+                <input class="form-control" type="file" id="photo" name="photo">
             </div>
 
             <!-- Address -->
             <div class="mb-3">
                 <label for="address" class="form-label">ที่อยู่</label>
-                <textarea class="form-control" id="address" rows="3" placeholder="กรอกที่อยู่"></textarea>
+                <textarea class="form-control" id="address" name="address"></textarea>
             </div>
 
             <!-- Color -->
             <div class="mb-3">
                 <label for="color" class="form-label">สีที่ชอบ</label>
-                <input type="color" class="form-control form-control-color" id="color">
+                <input type="color" class="form-control form-control-color" id="color" name="color">
+
             </div>
 
             <!-- Music types -->
@@ -80,29 +88,29 @@
                 <label class="form-label">แนวเพลงที่ชอบ</label>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="rock">
+                    <input class="form-check-input" type="checkbox" name="music[]" value="ร็อก" id="rock">
                     <label class="form-check-label" for="rock">ร็อก</label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="life">
+                    <input type="checkbox" name="music[]" value="เพื่อชีวิต" id="life">
                     <label class="form-check-label" for="life">เพื่อชีวิต</label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="pop">
+                   <input type="checkbox" name="music[]" value="ป๊อป" id="pop">
                     <label class="form-check-label" for="pop">ป๊อป</label>
                 </div>
 
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" id="other">
+                    <input type="checkbox" name="music[]" value="อื่นๆ" id="other">
                     <label class="form-check-label" for="other">อื่นๆ</label>
                 </div>
             </div>
 
             <!-- Consent -->
             <div class="mb-3 form-check">
-                <input class="form-check-input" type="checkbox" id="agree">
+                <input class="form-check-input" type="checkbox" id="agree" name="agree">
                 <label class="form-check-label text-danger fw-bold" for="agree">
                     ยินยอมให้เก็บข้อมูลตามข้อกำหนด
                 </label>
