@@ -34,3 +34,4 @@ Route::post('/mycontroller', [App\Http\Controllers\MyController::class, 'process
 Route::namespace('App\Http\Controllers')->group(function(){
 Route::get('/flight','FlightController@index' );
 });
+
